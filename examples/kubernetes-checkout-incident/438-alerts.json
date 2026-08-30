@@ -1,0 +1,49 @@
+{
+  "scenario": "Agentic root-cause analysis of a 438-alert Kubernetes checkout incident on Azure",
+  "alert_counts": {
+    "application_errors": 146,
+    "kubernetes_events": 92,
+    "database_alerts": 71,
+    "dns_network_alerts": 54,
+    "queue_alerts": 43,
+    "telemetry_pipeline_alerts": 32
+  },
+  "services": ["api-gateway", "checkout", "pricing", "payments", "postgresql", "confirmation-queue", "dns-resolver"],
+  "transactions": [
+    {"name": "checkout-payment", "path": ["api-gateway", "checkout", "pricing", "payments", "postgresql", "confirmation-queue"], "p99_ms": 6800, "slo_ms": 1800},
+    {"name": "customer-login", "path": ["api-gateway", "dns-resolver", "postgresql"], "p99_ms": 1200, "slo_ms": 900},
+    {"name": "catalog-browse", "path": ["api-gateway", "pricing", "dns-resolver"], "p99_ms": 750, "slo_ms": 800}
+  ],
+  "signals": {
+    "release_error_rate_before": 0.008,
+    "release_error_rate_after": 0.091,
+    "dns_p95_ms": 380,
+    "db_pool_utilization": 0.97,
+    "queue_lag_seconds": 145,
+    "autoscaled_pods": 24,
+    "healthy_pods": 9,
+    "telemetry_lag_seconds": 74,
+    "dropped_span_rate": 0.063
+  },
+  "slos": {
+    "max_dns_p95_ms": 120,
+    "max_db_pool_utilization": 0.75,
+    "max_queue_lag_seconds": 30,
+    "max_telemetry_lag_seconds": 45
+  },
+  "economics": {
+    "revenue_at_risk_per_hour_usd": 50000,
+    "current_mttr_minutes": 90,
+    "target_mttr_minutes": 20,
+    "material_incidents_per_year": 12,
+    "monthly_oncall_hours": 160,
+    "loaded_engineering_rate_usd": 100,
+    "current_observability_cost_usd": 80000,
+    "target_observability_cost_usd": 55000
+  },
+  "search_evidence": [
+    "AIOps", "observability", "Kubernetes monitoring", "root cause analysis", "incident management",
+    "OpenTelemetry", "Prometheus", "Grafana", "Azure Monitor", "Application Insights", "SRE",
+    "DevOps automation", "cloud monitoring", "application performance monitoring", "reduce MTTR"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "default": "deny",
+  "auto_execute": false,
+  "required_gates": [
+    "evidence-complete",
+    "telemetry-health-known",
+    "laboratory-replay-pass",
+    "rollback-tested",
+    "bounded-canary",
+    "transaction-slo-recovered",
+    "payment-duplication-check",
+    "human-approval"
+  ]
+}

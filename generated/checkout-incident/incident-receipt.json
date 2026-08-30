@@ -1,0 +1,6 @@
+{
+  "schema_version": "revenuesre/v1",
+  "scenario": "Agentic root-cause analysis of a 438-alert Kubernetes checkout incident on Azure",
+  "evidence_level": "synthetic-telemetry",
+  "receipt_sha256": "60d92ab2181492b57d56b29e04d9620d66ee780b3d04c68f4dbd47e4efaeb719"
+}

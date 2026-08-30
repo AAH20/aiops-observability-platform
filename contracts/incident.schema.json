@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RevenueSRE normalized incident",
+  "type": "object",
+  "required": ["scenario", "alert_counts", "services", "transactions", "signals", "slos", "economics"],
+  "properties": {
+    "scenario": {"type": "string"},
+    "alert_counts": {"type": "object"},
+    "services": {"type": "array", "items": {"type": "string"}},
+    "transactions": {"type": "array", "minItems": 1},
+    "signals": {"type": "object"},
+    "slos": {"type": "object"},
+    "economics": {"type": "object"}
+  }
+}

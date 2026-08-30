@@ -1,0 +1,154 @@
+{
+  "schema_version": "revenuesre/v1",
+  "scenario": "Agentic root-cause analysis of a 438-alert Kubernetes checkout incident on Azure",
+  "evidence_level": "synthetic-telemetry",
+  "incident_compression": {
+    "raw_alerts": 438,
+    "affected_services": 7,
+    "affected_transactions": 3,
+    "ranked_root_causes": 4,
+    "compression_ratio": 109.5
+  },
+  "affected_transactions": [
+    {
+      "name": "checkout-payment",
+      "affected_components": [
+        "api-gateway",
+        "checkout",
+        "confirmation-queue",
+        "payments",
+        "postgresql",
+        "pricing"
+      ],
+      "p99_ms": 6800,
+      "slo_ms": 1800,
+      "status": "breached"
+    },
+    {
+      "name": "customer-login",
+      "affected_components": [
+        "api-gateway",
+        "dns-resolver",
+        "postgresql"
+      ],
+      "p99_ms": 1200,
+      "slo_ms": 900,
+      "status": "breached"
+    },
+    {
+      "name": "catalog-browse",
+      "affected_components": [
+        "api-gateway",
+        "dns-resolver",
+        "pricing"
+      ],
+      "p99_ms": 750,
+      "slo_ms": 800,
+      "status": "at-risk"
+    }
+  ],
+  "hypotheses": [
+    {
+      "rank": 1,
+      "cause": "retry-amplification introduced by checkout release",
+      "confidence": 0.94,
+      "evidence": [
+        "release error-rate discontinuity",
+        "retry volume increased",
+        "incident began after deployment"
+      ],
+      "reproduction": "replay new release against delayed DNS and bounded database pool"
+    },
+    {
+      "rank": 2,
+      "cause": "intermittent DNS latency amplified request retries",
+      "confidence": 0.86,
+      "evidence": [
+        "DNS p95 exceeds SLO",
+        "dependent services share resolver path"
+      ],
+      "reproduction": "inject DNS delay and compare retry fan-out"
+    },
+    {
+      "rank": 3,
+      "cause": "database connection pool exhaustion",
+      "confidence": 0.82,
+      "evidence": [
+        "pool utilization exceeds limit",
+        "checkout database timeouts increased"
+      ],
+      "reproduction": "cap concurrency and replay checkout transaction"
+    },
+    {
+      "rank": 4,
+      "cause": "autoscaling multiplied unhealthy retrying replicas",
+      "confidence": 0.78,
+      "evidence": [
+        "replica count increased during error growth",
+        "queue lag continued rising"
+      ],
+      "reproduction": "disable scale-out in lab and compare queue recovery"
+    }
+  ],
+  "telemetry_health": {
+    "healthy": false,
+    "observed_lag_seconds": 74,
+    "target_lag_seconds": 45,
+    "dropped_span_rate": 0.063,
+    "warning": "telemetry control plane is degraded; confidence must be capped"
+  },
+  "economics": {
+    "modeled_exposure_reduction_per_incident_usd": 58333.33,
+    "modeled_annual_exposure_reduction_usd": 700000.0,
+    "monthly_oncall_toil_exposure_usd": 16000,
+    "modeled_monthly_observability_cost_difference_usd": 25000
+  },
+  "remediation": {
+    "mode": "proposal-only",
+    "auto_execute": false,
+    "candidate": "rollback checkout release and cap retry concurrency",
+    "blast_radius": "checkout canary namespace only",
+    "success_metrics": [
+      "checkout p99 below SLO",
+      "database pool below 75%",
+      "queue lag falling",
+      "DNS error rate stable"
+    ],
+    "abort_criteria": [
+      "checkout success rate worsens",
+      "payment duplication detected",
+      "telemetry lag exceeds 90 seconds"
+    ],
+    "required_gates": [
+      "laboratory replay",
+      "rollback tested",
+      "bounded canary",
+      "SLO recovery",
+      "human approval"
+    ]
+  },
+  "claim_boundary": [
+    "No Azure, Kubernetes, OpenTelemetry, Prometheus, Grafana or customer telemetry was accessed",
+    "No production incident or remediation is claimed",
+    "Revenue, MTTR, toil and observability costs are configurable synthetic inputs",
+    "Agentic analysis never has unilateral production authority"
+  ],
+  "search_evidence": [
+    "AIOps",
+    "observability",
+    "Kubernetes monitoring",
+    "root cause analysis",
+    "incident management",
+    "OpenTelemetry",
+    "Prometheus",
+    "Grafana",
+    "Azure Monitor",
+    "Application Insights",
+    "SRE",
+    "DevOps automation",
+    "cloud monitoring",
+    "application performance monitoring",
+    "reduce MTTR"
+  ],
+  "receipt_sha256": "60d92ab2181492b57d56b29e04d9620d66ee780b3d04c68f4dbd47e4efaeb719"
+}

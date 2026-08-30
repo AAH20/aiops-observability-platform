@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revenuesre"
+version = "0.1.0"
+description = "Agentic AIOps, observability, Kubernetes monitoring and incident root-cause analysis"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Ahmed Hassan"}]
+
+[project.scripts]
+revenuesre = "revenuesre.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
